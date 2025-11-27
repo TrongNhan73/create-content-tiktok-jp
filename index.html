@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Japanese Sentence Canvas with Furigana</title>
+    <script src="/_sdk/element_sdk.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+  </head>
+  <body>
+    <div class="main-container">
+      <div class="input-section">
+        <h1 class="app-title" id="appTitle">Japanese Learning Canvas</h1>
+        <div class="form-group">
+          <label for="furiganaInput">Câu tiếng Nhật (Furigana)</label>
+          <input
+            type="text"
+            id="furiganaInput"
+            placeholder="Ví dụ: ご飯(はん)を食(た)べます"
+          />
+          <div class="input-hint">
+            Định dạng: Chữ_Hán(hiragana) - ví dụ: 食(た)べる
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="romajiInput">Romaji</label>
+          <input
+            type="text"
+            id="romajiInput"
+            placeholder="Ví dụ: gohan wo tabemasu"
+          />
+        </div>
+        <div class="form-group">
+          <label for="meaning">Nghĩa tiếng Việt</label>
+          <input type="text" id="meaning" placeholder="Ví dụ: ăn cơm" />
+        </div>
+        <div class="form-group">
+          <label for="backgroundImage"
+            >Ảnh nền cho Canvas (không bắt buộc)</label
+          >
+          <input
+            type="file"
+            id="backgroundImage"
+            accept="image/*"
+            style="padding: 10px"
+          />
+          <div class="input-hint">Chọn ảnh để làm nền cho canvas của bạn</div>
+          <div id="imagePreview" style="margin-top: 12px; display: none">
+            <img
+              id="previewImg"
+              style="
+                max-width: 200px;
+                border-radius: 8px;
+                border: 2px solid #e0e0e0;
+              "
+              alt="Preview"
+            />
+            <button
+              id="removeImageBtn"
+              style="
+                display: block;
+                margin-top: 8px;
+                background: #e74c3c;
+                color: white;
+                border: none;
+                padding: 6px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 14px;
+              "
+            >
+              Xóa ảnh
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Danh sách từ vựng</label>
+          <div class="vocab-input-container">
+            <input
+              type="text"
+              id="vocabWord"
+              placeholder="Từ (ví dụ: ご飯(はん))"
+            />
+            <input
+              type="text"
+              id="vocabMeaning"
+              placeholder="Nghĩa tiếng Việt"
+            />
+          </div>
+          <button class="add-vocab-btn" id="addVocabBtn">
+            <span>➕</span> <span>Thêm từ vựng</span>
+          </button>
+          <div class="vocab-list" id="vocabList"></div>
+        </div>
+        <button class="generate-btn" id="generateBtn">✨ Tạo Canvas</button>
+      </div>
+      <div class="canvas-container" id="canvasContainer">
+        <div class="sentence-box">
+          <div class="japanese-sentence" id="displaySentence"></div>
+          <div class="romaji" id="displayRomaji"></div>
+        </div>
+        <div class="meaning" id="displayMeaning"></div>
+        <div class="vocabulary-section">
+          <h2 class="vocabulary-title" id="vocabSectionTitle">📚 Từ vựng</h2>
+          <div class="vocabulary-grid" id="vocabularyGrid"></div>
+        </div>
+      </div>
+      <button class="download-btn" id="downloadBtn" style="display: none">
+        💾 Tải xuống dưới dạng hình ảnh
+      </button>
+    </div>
+    <script src="script.js"></script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9a50eb5e7200fd24',t:'MTc2NDIzOTEwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

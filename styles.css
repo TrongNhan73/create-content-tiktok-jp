@@ -1,0 +1,425 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.main-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.input-section {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  margin-bottom: 32px;
+}
+
+.app-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 14px;
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #666;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.vocab-input-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.vocab-input-container input {
+  flex: 1;
+}
+
+.add-vocab-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-vocab-btn:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.vocab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.vocab-item {
+  background: #f0f0f0;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.vocab-item .remove-btn {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vocab-item .remove-btn:hover {
+  color: #e74c3c;
+}
+
+.generate-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.canvas-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  padding: 48px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  display: none;
+  width: 600px;
+  height: 600px;
+  max-width: 90vw;
+  max-height: 90vw;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.canvas-container.visible {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Furigana styling */
+ruby {
+  ruby-position: over;
+}
+
+rt {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.sentence-box {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 28px 24px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.japanese-sentence {
+  font-weight: 800;
+  line-height: 2.2;
+  color: #fff5e1;
+  text-align: center;
+  border: none;
+  margin: 0;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(255, 200, 100, 0.3);
+}
+
+.romaji {
+  color: #ffd1dc;
+  font-style: italic;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 2px solid rgba(255, 209, 220, 0.4);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 150, 200, 0.4);
+}
+
+.meaning {
+  color: #fffbf0;
+  font-style: italic;
+  text-align: center;
+  padding: 16px 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 200, 220, 0.25) 0%,
+    rgba(200, 180, 255, 0.25) 100%
+  );
+  border-radius: 12px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 200, 150, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.vocabulary-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: visible;
+  background: transparent;
+  border-radius: 16px;
+  padding: 20px;
+  border: none;
+  box-shadow: none;
+}
+
+.vocabulary-title {
+  display: none;
+}
+
+.vocabulary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-content: center;
+  align-content: center;
+  flex: 1;
+  overflow: visible;
+  gap: 10px;
+}
+
+.vocabulary-grid.grid-mode {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.vocab-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  min-height: 50px;
+  backdrop-filter: blur(8px);
+}
+
+.vocab-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+.vocab-word {
+  font-weight: 800;
+  color: #fff9e6;
+  font-size: 18px;
+  line-height: 1.6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(255, 220, 120, 0.4);
+  text-align: center;
+  width: 100%;
+}
+
+.vocab-meaning {
+  color: #ffe0f0;
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 180, 220, 0.3);
+  text-align: center;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.vocab-card::before {
+  display: none;
+}
+
+.download-btn {
+  margin-top: 24px;
+  width: 100%;
+  max-width: 600px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.download-btn:hover {
+  background: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.5);
+}
+
+.download-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .input-section {
+    padding: 24px;
+  }
+
+  .canvas-container {
+    padding: 32px;
+    width: 90vw;
+    height: 90vw;
+  }
+
+  .japanese-sentence {
+    font-size: 22px;
+    padding: 16px;
+  }
+
+  .romaji {
+    font-size: 16px;
+  }
+
+  .meaning {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .vocab-word {
+    font-size: 16px;
+    min-width: 100px;
+  }
+
+  .vocab-meaning {
+    font-size: 14px;
+  }
+
+  .vocabulary-grid {
+    max-height: 200px;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
